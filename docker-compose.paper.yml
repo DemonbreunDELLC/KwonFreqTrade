@@ -1,0 +1,16 @@
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    restart: "no"
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+      - "./config_examples/kwon-paper.json:/freqtrade/kwon-paper.json:ro"
+    command:
+      - trade
+      - --config
+      - /freqtrade/kwon-paper.json
+      - --dry-run
+      - --strategy
+      - KwonPaperStrategy
+      - --logfile
+      - /freqtrade/user_data/logs/kwon-paper.log
